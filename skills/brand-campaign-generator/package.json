@@ -1,0 +1,34 @@
+{
+  "name": "brand-campaign-generator",
+  "version": "1.0.0",
+  "description": "Automated banner campaign generator using linear programming solver",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "tsx tests/test.ts",
+    "test:integration": "tsx tests/integration.ts",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "test:openclaw": "tsx scripts/test-openclaw.ps1",
+    "lint": "oxlint",
+    "type-check": "tsc --noEmit",
+    "fonts": "tsx scripts/download-fonts.ts",
+    "fonts:cdn": "tsx scripts/download-fonts.ts --cdn",
+    "generate": "tsx cli.ts",
+    "build": "tsc",
+    "dev": "tsx cli.ts",
+    "telegram": "tsx telegram.ts"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0",
+    "satori": "^0.10.0",
+    "@resvg/resvg-js": "2.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "vitest": "^1.0.0",
+    "oxlint": "^0.10.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0"
+  }
+}

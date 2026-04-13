@@ -1,0 +1,35 @@
+{
+  "name": "Test Brand",
+  "palette": {
+    "primary": "#3B82F6",
+    "secondary": "#1E40AF",
+    "accent": "#F59E0B",
+    "neutral": [
+      "#FFFFFF",
+      "#F3F4F6",
+      "#9CA3AF",
+      "#6B7280"
+    ]
+  },
+  "typography": {
+    "headline": {
+      "family": "Inter",
+      "weights": [
+        400,
+        700
+      ]
+    },
+    "body": {
+      "family": "Roboto",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "logo": {
+    "full": "/assets/test-logo.png",
+    "mark": "/assets/test-mark.png",
+    "min_size_px": 24
+  }
+}

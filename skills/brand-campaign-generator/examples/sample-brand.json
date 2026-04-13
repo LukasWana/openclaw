@@ -1,0 +1,33 @@
+{
+  "name": "Example Brand",
+  "palette": {
+    "primary": "#3B82F6",
+    "secondary": "#1E40AF",
+    "accent": "#F59E0B",
+    "neutral": [
+      "#FFFFFF",
+      "#F3F4F6",
+      "#9CA3AF",
+      "#6B7280",
+      "#374151",
+      "#1F2937"
+    ]
+  },
+  "typography": {
+    "headline": {
+      "family": "Inter",
+      "weights": [400, 700]
+    },
+    "body": {
+      "family": "Roboto",
+      "weights": [400, 500]
+    }
+  },
+  "logo": {
+    "full": "/assets/logo-full.png",
+    "mark": "/assets/logo-mark.png",
+    "inverted": "/assets/logo-inverted.png",
+    "min_size_px": 24,
+    "clear_space_ratio": 0.5
+  }
+}

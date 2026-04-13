@@ -1,0 +1,21 @@
+{
+  "mode": "cdn",
+  "fonts": [
+    {
+      "family": "Inter",
+      "weights": [
+        400,
+        700
+      ],
+      "cdn": "https://fonts.gstatic.com/s/inter/v13"
+    },
+    {
+      "family": "Roboto",
+      "weights": [
+        400,
+        700
+      ],
+      "cdn": "https://fonts.gstatic.com/s/roboto/v30"
+    }
+  ]
+}

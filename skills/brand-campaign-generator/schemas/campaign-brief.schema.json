@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand Campaign Brief",
+  "description": "JSON brief pro generování reklamní kampaně",
+  "type": "object",
+  "required": ["campaign_id", "brand", "campaign_goal", "visual_prompt", "copy", "platform"],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "description": "Unikátní ID kampaně (např. spring-2026)"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Název brandu z brands/ adresáře",
+      "enum": ["brandboost", "emailmachine", "fitio", "povlecemevas"]
+    },
+    "campaign_goal": {
+      "type": "string",
+      "description": "Cíl kampaně - určuje hierarchii prvků",
+      "enum": ["awareness", "performance", "retargeting", "promo", "launch"]
+    },
+    "visual_prompt": {
+      "type": "string",
+      "description": "Prompt pro Freepik Mystic API (max 500 znaků)",
+      "maxLength": 500
+    },
+    "visual_style": {
+      "type": "object",
+      "properties": {
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": ["color", "weight"]
+          }
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["professional", "energetic", "playful", "premium"]
+        },
+        "model": {
+          "type": "string",
+          "enum": ["realism", "artistic", "3d", "anime"],
+          "default": "realism"
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "required": ["headline", "cta"],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Hlavní headline (max 3 slova)"
+        },
+        "subheadline": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "value_prop": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Konkrétní hodnotová nabídka (číslo/procento)"
+        },
+        "cta": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 30,
+              "description": "CTA text (2-3 slova)"
+            },
+            "style": {
+              "type": "string",
+              "enum": ["filled", "outlined", "ghost"],
+              "default": "filled"
+            }
+          },
+          "required": ["text"]
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "palette_override": {
+            "type": "string",
+            "enum": ["dark", "light", "monochrome"]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "cta": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Format preset z formats/presets.json"
+      }
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["meta", "sklik", "google", "all"],
+      "default": "all"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "campaign_id": "sample-2024-04",
+  "brand": "example-brand",
+  "campaign_goal": "performance",
+  "visual_prompt": "Modern product photography with clean white background",
+  "visual_style": {
+    "colors": [
+      { "color": "#3B82F6", "weight": 1.0 },
+      { "color": "#1E40AF", "weight": 0.7 }
+    ],
+    "mood": "professional",
+    "model": "product-focused"
+  },
+  "copy": {
+    "headline": "Boost Your Sales Today",
+    "subheadline": "Join thousands of satisfied customers",
+    "value_prop": "50% discount for new customers",
+    "cta": {
+      "text": "Shop Now",
+      "style": "filled"
+    }
+  },
+  "formats": [
+    "meta_feed",
+    "meta_story",
+    "sklik_banner",
+    "sklik_wide skyscraper"
+  ],
+  "platform": "all"
+}

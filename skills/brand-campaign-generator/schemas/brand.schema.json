@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand Configuration",
+  "type": "object",
+  "required": ["name", "palette", "typography", "logo"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Brand name"
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "secondary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "neutral": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "object",
+          "properties": {
+            "family": {"type": "string"},
+            "weights": {"type": "array", "items": {"type": "number"}}
+          }
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "family": {"type": "string"},
+            "weights": {"type": "array", "items": {"type": "number"}}
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "full": {"type": "string"},
+        "mark": {"type": "string"},
+        "inverted": {"type": "string"},
+        "min_size_px": {"type": "number"},
+        "clear_space_ratio": {"type": "number"}
+      }
+    }
+  }
+}
