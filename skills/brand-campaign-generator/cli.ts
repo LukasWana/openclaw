@@ -32,8 +32,8 @@ export async function run(options: CliOptions): Promise<void> {
 
     // 2. Načti brand data
     const brandPath = path.join(
-      path.dirname(options.brief),
-      '../../brands',
+      process.cwd(),
+      'brands',
       brief.brand,
       'brand.json'
     );

@@ -1,0 +1,26 @@
+{
+  "name": "Test Brand",
+  "palette": {
+    "primary": "#FF6B35",
+    "secondary": "#4ECDC4",
+    "accent": "#FFE66D",
+    "neutral": ["#F7F7F7", "#292F36"]
+  },
+  "typography": {
+    "headline": {
+      "family": "Inter",
+      "weights": [700, 900]
+    },
+    "body": {
+      "family": "Roboto",
+      "weights": [400, 500]
+    }
+  },
+  "logo": {
+    "full": "logo.svg",
+    "mark": "mark.svg",
+    "inverted": "logo-inv.svg",
+    "min_size_px": 80,
+    "clear_space_ratio": 0.5
+  }
+}

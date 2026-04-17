@@ -1,0 +1,83 @@
+# syntax=docker/dockerfile:1.7
+#
+# OpenClaw Development Image
+# Extended build stage with additional development tools and image processing utilities
+# Use for: feature development, debugging, image processing R&D
+
+ARG OPENCLAW_NODE_BOOKWORM_IMAGE="node:24-bookworm@sha256:3a09aa6354567619221ef6c45a5051b671f953f0a1924d1f19ffb236e520e6b"
+
+FROM ${OPENCLAW_NODE_BOOKWORM_IMAGE} AS development
+
+# Install development and image processing tools
+RUN --mount=type=cache,id=openclaw-dev-apt-cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,id=openclaw-dev-apt-lists,target=/var/lib/apt,sharing=locked \
+    apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    # Build tools
+    build-essential python3 python3-pip pkg-config libtool \
+    # Image processing libraries
+    libvips42 libvips-dev imagemagick ffmpeg \
+    # Image processing tools
+    jpegoptim pngquant optipng gifsicle webp \
+    # Development tools
+    git vim nano tmux htop strace gdb lsof \
+    # Utilities
+    jq curl wget procps \
+    # Clean up
+    && apt-get autoremove -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Python image processing packages
+RUN pip3 install --no-cache-dir \
+    Pillow \
+    opencv-python-headless \
+    numpy \
+    matplotlib
+
+# Install Bun (for development)
+RUN set -eux; \
+    for attempt in 1 2 3 4 5; do \
+      if npm install -g bun@latest; then \
+        break; \
+      fi; \
+      if [ "$attempt" -eq 5 ]; then \
+        exit 1; \
+      fi; \
+      sleep $((attempt * 2)); \
+    done
+
+ENV PATH="/root/.bun/bin:${PATH}"
+
+# Enable pnpm
+RUN corepack enable
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY openclaw.mjs ./
+
+# Install all dependencies (including dev)
+RUN --mount=type=cache,id=openclaw-dev-pnpm-store,target=/root/.local/share/pnpm/store,sharing=locked \
+    NODE_OPTIONS=--max-old-space-size=2048 pnpm install
+
+# Copy source code
+COPY . .
+
+# Build UI and other assets
+ENV OPENCLAW_PREFER_PNPM=1
+RUN pnpm ui:build
+RUN pnpm qa:lab:build
+
+# Setup development user
+RUN useradd -m -s /bin/bash -u 1000 developer && \
+    chown -R developer:developer /app
+USER developer
+
+# Expose development ports
+EXPOSE 18800 18801 9229
+
+# Default command
+CMD ["pnpm", "dev"]

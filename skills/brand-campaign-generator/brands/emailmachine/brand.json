@@ -1,0 +1,42 @@
+{
+  "name": "emailmachine.cz",
+  "palette": {
+    "primary": "#FF6B35",
+    "secondary": "#004E89",
+    "accent": "#00A896",
+    "neutral": [
+      "#FFFFFF",
+      "#F7F7F7",
+      "#E0E0E0",
+      "#999999",
+      "#666666",
+      "#333333"
+    ]
+  },
+  "typography": {
+    "headline": {
+      "family": "Inter",
+      "weights": [700, 900]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [400, 500]
+    }
+  },
+  "logo": {
+    "full": "./brands/emailmachine/assets/logo-eagle.svg",
+    "mark": "./brands/emailmachine/assets/logo-mark.svg",
+    "inverted": "./brands/emailmachine/assets/logo-inverted.svg",
+    "min_size_px": 32,
+    "clear_space_ratio": 0.5,
+    "source": "eagle",
+    "eaglePath": "c:/work/inspirace.library/images/MNW8FNFU9Z5Y3.info/logo.svg"
+  },
+  "masterVisual": "./brands/emailmachine/assets/Email-Machine-ilustrace-web-automaticke_kampane.jpg",
+  "eagle": {
+    "importedAt": "2026-04-13T19:14:00.000Z",
+    "source": "eagle-fs",
+    "assetCount": 2,
+    "folderId": "MNXG1GHFOPC42"
+  }
+}

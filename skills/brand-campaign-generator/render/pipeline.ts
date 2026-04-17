@@ -31,34 +31,35 @@ export interface RenderResult {
  * Hlavní pipeline pro vykreslení banneru
  */
 export async function renderBanner(
-  jsxTemplate: string,
+  element: any,
   options: RenderOptions
 ): Promise<RenderResult> {
   try {
-    // MVP Mock - zatím jen simuluje vykreslení
-    // V plné verzi zde bude Satori + Sharp pipeline
-    console.log('⚠️  Rendering in MVP mock mode (Satori requires actual fonts)');
+    // Zkusme nejprve plný render se Satori
+    try {
+      return await renderBannerFull(element, options);
+    } catch (satoriError) {
+      // Fallback na mock pokud Satori selže
+      console.warn('⚠️  Satori render failed, falling back to mock mode:', satoriError);
 
-    // Simulace vykreslení
-    const mockData = Buffer.from(`MOCK_BANNER_${options.width}x${options.height}`);
+      const mockData = Buffer.from(`MOCK_BANNER_${options.width}x${options.height}`);
+      await fs.mkdir(path.dirname(options.outputPath), { recursive: true });
+      await fs.writeFile(options.outputPath, mockData);
 
-    // Vytvoř output adresář
-    await fs.mkdir(path.dirname(options.outputPath), { recursive: true });
-    await fs.writeFile(options.outputPath, mockData);
+      const stats = await fs.stat(options.outputPath);
 
-    const stats = await fs.stat(options.outputPath);
+      const warnings: string[] = [];
+      warnings.push(`Satori fallback: ${satoriError instanceof Error ? satoriError.message : 'Unknown error'}`);
 
-    const warnings: string[] = [];
-    warnings.push('MVP mock mode - using placeholder instead of actual banner');
-
-    return {
-      path: options.outputPath,
-      format: options.format,
-      size: stats.size,
-      width: options.width,
-      height: options.height,
-      warnings,
-    };
+      return {
+        path: options.outputPath,
+        format: options.format,
+        size: stats.size,
+        width: options.width,
+        height: options.height,
+        warnings,
+      };
+    }
   } catch (error) {
     throw new Error(`Render failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
@@ -69,15 +70,19 @@ export async function renderBanner(
  * TODO: Odložte až budou stažené skutečné fonty
  */
 export async function renderBannerFull(
-  jsxTemplate: string,
+  element: any,
   options: RenderOptions
 ): Promise<RenderResult> {
   try {
+    console.log(`   🎨 [Satori] Starting render: ${options.width}x${options.height}`);
+
     // Krok 1: Načti fonty
     const fonts = await loadFonts();
+    console.log(`   ✅ [Fonts] Loaded ${fonts.length} fonts`);
 
-    // Krok 2: Satori - JSX → SVG
-    const svg = await satori(jsxToElement(jsxTemplate), {
+    // Krok 2: Satori - React element → SVG
+    console.log(`   🔄 [Satori] Converting React element to SVG...`);
+    const svg = await satori(element, {
       width: options.width,
       height: options.height,
       fonts,
@@ -86,6 +91,7 @@ export async function renderBannerFull(
         return 'https://fonts.gstatic.com/s/notosans/v28/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A-9a6Vjki0.woff2';
       },
     });
+    console.log(`   ✅ [Satori] SVG generated (${svg.length} chars)`);
 
     // Krok 3: Resvg - SVG → PNG buffer
     const resvg = new Resvg(svg, {
@@ -107,8 +113,9 @@ export async function renderBannerFull(
         .webp({ quality: options.quality || 85 })
         .toBuffer();
     } else {
-      // PNG s kompresí
+      // PNG s kompresí - zajistíme neprůhlednost!
       outputBuffer = await sharp(pngBuffer)
+        .flatten({ background: { r: 255, g: 107, b: 53 } }) // Odstraní průhlednost - oranžové pozadí
         .png({ compressionLevel: 9, adaptiveFiltering: true })
         .toBuffer();
     }
@@ -189,23 +196,41 @@ async function loadFonts(): Promise<Array<{ name: string; data: Buffer; weight: 
  */
 async function loadCDNFonts(): Promise<Array<{ name: string; data: Buffer; weight: number; style: string }>> {
   const fontUrls = [
-    'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2',
-    'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hjp-Ek-_EeA.woff2',
+    {
+      url: 'https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf',
+      name: 'Inter',
+      weight: 400,
+    },
+    {
+      url: 'https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf',
+      name: 'Inter',
+      weight: 700,
+    },
+    {
+      url: 'https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf',
+      name: 'Roboto',
+      weight: 400,
+    },
+    {
+      url: 'https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf',
+      name: 'Roboto',
+      weight: 700,
+    },
   ];
 
   const fonts = [];
-  for (let i = 0; i < fontUrls.length; i++) {
+  for (const fontSpec of fontUrls) {
     try {
-      const response = await fetch(fontUrls[i]);
+      const response = await fetch(fontSpec.url);
       const arrayBuffer = await response.arrayBuffer();
       fonts.push({
-        name: 'Inter',
+        name: fontSpec.name,
         data: Buffer.from(arrayBuffer),
-        weight: i === 0 ? 400 : 700,
+        weight: fontSpec.weight,
         style: 'normal',
       });
     } catch {
-      console.warn(`Failed to load font from CDN: ${fontUrls[i]}`);
+      console.warn(`Failed to load font from CDN: ${fontSpec.url}`);
     }
   }
 
@@ -213,36 +238,16 @@ async function loadCDNFonts(): Promise<Array<{ name: string; data: Buffer; weigh
 }
 
 /**
- * Pomocná funkce pro převod JSX stringu na React-like element
- */
-function jsxToElement(jsxString: string): any {
-  // Sarti očekává React-like element, my máme JSX string
-  // Pro MVP použijeme jednoduchý wrapper
-  return {
-    type: 'div',
-    props: {
-      style: {
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      },
-      children: [jsxString],
-    },
-  };
-}
-
-/**
  * Batch render pro více formátů
  */
 export async function renderBatch(
-  templates: Array<{ jsx: string; options: RenderOptions }>
+  templates: Array<{ element: any; options: RenderOptions }>
 ): Promise<RenderResult[]> {
   const results: RenderResult[] = [];
 
   for (const template of templates) {
     try {
-      const result = await renderBanner(template.jsx, template.options);
+      const result = await renderBanner(template.element, template.options);
       results.push(result);
     } catch (error) {
       console.error(`Failed to render ${template.options.outputPath}:`, error);

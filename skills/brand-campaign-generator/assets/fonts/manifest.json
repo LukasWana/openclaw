@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "source": "Google Fonts",
+  "fonts": [
+    {
+      "file": "Inter-Regular.ttf",
+      "family": "Inter",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "file": "Inter-Bold.ttf",
+      "family": "Inter",
+      "weight": 700,
+      "style": "normal"
+    },
+    {
+      "file": "Roboto-Regular.ttf",
+      "family": "Roboto",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "file": "Roboto-Bold.ttf",
+      "family": "Roboto",
+      "weight": 700,
+      "style": "normal"
+    }
+  ]
+}

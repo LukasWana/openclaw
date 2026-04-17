@@ -1,6 +1,6 @@
 ---
 name: brand-campaign-generator
-description: Automated banner campaign generator using linear programming solver, satori render engine, and QA checks. Generates 40+ banner formats from single JSON brief.
+description: Generate banner campaigns for Meta/Sklik/Google. Use when user asks: "vytvoř kampaň", "udělej bannery", "generuj reklamy", "vyrob reklamní bannery", "make campaign", "create banners". Specify brand name and variants. Outputs 40+ formats with HTML gallery.
 version: 1.0.0
 author: OpenClaw
 homepage: https://github.com/anthropics/claude-code
@@ -34,6 +34,23 @@ metadata:
 # Brand Campaign Generator 🎨
 
 Automatizovaný pipeline pro generování kompletních reklamních kampaní z jednoho briefu.
+
+## 💬 Jak to použít v Telegramu (OpenClaw)
+
+**Jako uživatel stačí napsat:**
+- "vytvoř kampaň pro emailmachine"
+- "udělej bannery pro emailmachine"
+- "generuj reklamní bannery"
+- "vyrob meta a sklik reklamy"
+- "make campaign for brand"
+
+**OpenClaw automaticky:**
+- Rozpozná brand z kontextu
+- Zeptá se na varianty (pokud nejsou zadané)
+- Vygeneruje všechny formáty
+- Vrátí odkaz na HTML galerii
+
+## 🎯 Co můžeš požadovat
 
 ## ✨ Funkce
 

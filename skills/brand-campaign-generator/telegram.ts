@@ -18,17 +18,34 @@ interface TelegramCommand {
  * Mapování běžných názvů formátů na formát keys
  */
 const FORMAT_ALIASES: Record<string, string> = {
+  // Meta formats
+  'meta': 'meta_1080x1080',
   'meta_feed': 'meta_1080x1080',
   'meta_square': 'meta_1080x1080',
+  'meta_1080x1080': 'meta_1080x1080',
   'meta_story': 'meta_1080x1920',
   'meta_reels': 'meta_1080x1920',
+  'meta_1080x1920': 'meta_1080x1920',
   'meta_landscape': 'meta_1200x628',
+  'meta_1200x628': 'meta_1200x628',
+
+  // Sklik formats
+  'sklik': 'sklik_300x250',
   'sklik_banner': 'sklik_728x90',
+  'sklik_728x90': 'sklik_728x90',
   'sklik_square': 'sklik_300x250',
-  'sklik_skyscraper': 'sklik_160x600',
+  'sklik_300x250': 'sklik_300x250',
+  'sklik_skyscraper': 'sklik_300x600',
+  'sklik_300x600': 'sklik_300x600',
+
+  // Google formats
+  'google': 'google_250x250',
   'google_square': 'google_250x250',
+  'google_250x250': 'google_250x250',
   'google_vertical': 'google_120x600',
+  'google_120x600': 'google_120x600',
   'google_mobile': 'google_320x50',
+  'google_320x50': 'google_320x50',
 };
 
 /**
@@ -275,7 +292,7 @@ function generateAutoBrief(brand: string): any {
         style: 'filled',
       },
     },
-    formats: ['meta_feed', 'sklik_banner'],
+    formats: ['meta_1080x1080', 'sklik_300x250'],
     platform: 'all',
   };
 }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Background (dark) -->
+  <rect width="200" height="60" fill="#333333" rx="8"/>
+
+  <!-- Mail Icon (Envelope) -->
+  <g transform="translate(10, 10)">
+    <!-- Envelope body -->
+    <rect x="0" y="8" width="36" height="24" fill="#FF6B35" rx="2"/>
+
+    <!-- Envelope flap -->
+    <path d="M0 8 L18 20 L36 8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Envelope lines -->
+    <line x1="0" y1="8" x2="36" y2="8" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="0" y1="32" x2="36" y2="32" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="0" y1="8" x2="0" y2="32" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="36" y1="8" x2="36" y2="32" stroke="#FFFFFF" stroke-width="1"/>
+
+    <!-- @ symbol inside -->
+    <circle cx="18" cy="20" r="6" fill="#FFFFFF"/>
+    <text x="18" y="23" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#FF6B35" text-anchor="middle">@</text>
+  </g>
+
+  <!-- Brand Name: emailmachine -->
+  <text x="56" y="26" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#FFFFFF">
+    email<tspan fill="#FF6B35">machine</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="56" y="44" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#CCCCCC">
+    Míň peněz, víc mailů
+  </text>
+</svg>

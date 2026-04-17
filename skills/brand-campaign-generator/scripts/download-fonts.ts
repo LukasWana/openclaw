@@ -20,37 +20,37 @@ interface FontSpec {
 
 // Fonty potřebné pro Brand Campaign Generator
 const FONTS: FontSpec[] = [
-  // Inter Regular
+  // Inter Regular (v20 - 2026)
   {
     name: 'Inter-Regular.ttf',
     family: 'Inter',
     weight: 400,
     style: 'normal',
-    url: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2',
+    url: 'https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf',
   },
-  // Inter Bold
+  // Inter Bold (v20 - 2026)
   {
     name: 'Inter-Bold.ttf',
     family: 'Inter',
     weight: 700,
     style: 'normal',
-    url: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hjp-Ek-_EeA.woff2',
+    url: 'https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf',
   },
-  // Roboto Regular
+  // Roboto Regular (v51 - 2026)
   {
     name: 'Roboto-Regular.ttf',
     family: 'Roboto',
     weight: 400,
     style: 'normal',
-    url: 'https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Me5WZLCzYlKw.woff2',
+    url: 'https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf',
   },
-  // Roboto Bold
+  // Roboto Bold (v51 - 2026)
   {
     name: 'Roboto-Bold.ttf',
     family: 'Roboto',
     weight: 700,
     style: 'normal',
-    url: 'https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlvAx05IsDqlA.woff2',
+    url: 'https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf',
   },
 ];
 

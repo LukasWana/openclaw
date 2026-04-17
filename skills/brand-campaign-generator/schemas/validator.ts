@@ -65,8 +65,8 @@ export async function validateBrief(briefPath: string): Promise<CampaignBrief> {
 
     // Validace brand existence
     const brandPath = path.join(
-      path.dirname(briefPath),
-      '../../brands',
+      process.cwd(),
+      'brands',
       brief.brand,
       'brand.json'
     );

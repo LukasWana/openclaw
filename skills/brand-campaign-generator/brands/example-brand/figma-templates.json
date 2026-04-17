@@ -1,0 +1,13 @@
+{
+  "fileKey": "your-figma-file-key-here",
+  "templates": {
+    "sklik_300x250": {
+      "frameName": "300x250-standard",
+      "required": ["headline", "cta"]
+    },
+    "sklik_728x90": {
+      "frameName": "leaderboard",
+      "required": ["headline", "cta"]
+    }
+  }
+}
