@@ -89,7 +89,7 @@ docs/internal/
 tmp/
 IDENTITY.md
 USER.md
-.tgz
+*.tgz
 .idea
 
 # local tooling
@@ -135,7 +135,8 @@ ui/src/ui/__screenshots__
 ui/src/ui/views/__screenshots__
 ui/.vitest-attachments
 docs/superpowers
-__backup
+__Backup/
+__backup/
 # Generated docs baseline artifacts (locally generated, only hashes tracked)
 docs/.generated/*.json
 docs/.generated/*.jsonl
@@ -150,3 +151,9 @@ test/fixtures/openclaw-vitest-unit-report.json
 analysis/
 .artifacts/qa-e2e/
 extensions/qa-lab/web/dist/
+
+# Local root scripts and previews
+/*.py
+/*.html
+kills/
+.oh/
