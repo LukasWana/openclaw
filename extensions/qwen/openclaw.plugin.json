@@ -3,6 +3,7 @@
   "enabledByDefault": true,
   "providers": ["qwen"],
   "contracts": {
+    "imageGenerationProviders": ["qwen"],
     "mediaUnderstandingProviders": ["qwen"],
     "videoGenerationProviders": ["qwen"]
   },

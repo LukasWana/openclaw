@@ -11,6 +11,7 @@ import {
 } from "./onboard.js";
 import { buildQwenProvider } from "./provider-catalog.js";
 import { buildQwenVideoGenerationProvider } from "./video-generation-provider.js";
+import { buildQwenImageGenerationProvider } from "./src/image-generation-provider.js";
 
 const PROVIDER_ID = "qwen";
 const LEGACY_PROVIDER_ID = "modelstudio";
@@ -193,5 +194,6 @@ export default defineSingleProviderPluginEntry({
   register(api) {
     api.registerMediaUnderstandingProvider(buildQwenMediaUnderstandingProvider());
     api.registerVideoGenerationProvider(buildQwenVideoGenerationProvider());
+    api.registerImageGenerationProvider(buildQwenImageGenerationProvider());
   },
 });
