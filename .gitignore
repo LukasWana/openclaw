@@ -89,6 +89,7 @@ docs/internal/
 tmp/
 IDENTITY.md
 USER.md
+LOCAL_NOTES.md
 *.tgz
 .idea
 
@@ -157,3 +158,9 @@ extensions/qa-lab/web/dist/
 /*.html
 kills/
 .oh/
+
+# Swabble wake-word daemon (separate Swift project)
+Swabble/
+
+# Private deployment configs
+fly.private.toml
