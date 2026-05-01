@@ -1,0 +1,16 @@
+{
+  "name": "openclaw-freelo",
+  "version": "1.0.0",
+  "description": "Freelo Project Management integration for OpenClaw",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\""
+  },
+  "keywords": ["openclaw", "freelo", "project-management", "tasks"],
+  "author": "Lukáš Wana",
+  "license": "MIT",
+  "dependencies": {
+    "@sinclair/typebox": "^0.33.0"
+  }
+}

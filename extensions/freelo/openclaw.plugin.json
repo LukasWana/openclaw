@@ -1,0 +1,10 @@
+{
+  "id": "freelo",
+  "name": "Freelo",
+  "description": "Integrace s Freelo API pro správu projektů a úkolů",
+  "version": "1.0.0",
+  "type": "extension",
+  "entry": "index.ts",
+  "enabled": true,
+  "config": {}
+}
