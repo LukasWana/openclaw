@@ -1,0 +1,8 @@
+{
+  "id": "youtube-subtitles",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

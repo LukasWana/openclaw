@@ -1,0 +1,19 @@
+{
+  "name": "@openclaw/youtube-subtitles",
+  "version": "2026.4.16",
+  "private": true,
+  "description": "YouTube subtitle/transcript extraction tool plugin for OpenClaw",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.49",
+    "youtube-transcript": "^1.2.1"
+  },
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
