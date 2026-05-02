@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { normalizeProxyReasoningPayload } from './proxy-stream-wrappers.js';
+import { normalizeProxyReasoningPayload, applyReasoningPatchIfSupported } from './proxy-stream-wrappers.js';
 import { getOpenRouterModelCapabilities } from './openrouter-model-capabilities.js';
 
 // Minimal mocks for capability checks
@@ -25,6 +25,18 @@ describe('proxy-stream-wrappers – reasoning patch gating', () => {
     // @ts-ignore
     (getOpenRouterModelCapabilities as any).mockReturnValue({ reasoning: false });
     normalizeProxyReasoningPayload(payload, 'high' as any);
+    expect(payload).not.toHaveProperty('reasoning');
+  });
+
+  it('pure helper applies reasoning patch when capability true', () => {
+    const payload: any = { id: 'model-1', reasoning: {} };
+    applyReasoningPatchIfSupported(payload, 'high' as any, { reasoning: true });
+    expect(payload).toHaveProperty('reasoning');
+  });
+
+  it('pure helper does not patch when capability is false', () => {
+    const payload: any = { id: 'model-1' };
+    applyReasoningPatchIfSupported(payload, 'high' as any, { reasoning: false });
     expect(payload).not.toHaveProperty('reasoning');
   });
 });

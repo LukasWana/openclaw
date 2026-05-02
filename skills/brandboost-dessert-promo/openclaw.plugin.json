@@ -1,0 +1,20 @@
+{
+  "name": "brandboost-dessert-promo",
+  "version": "1.0.0",
+  "description": "Generate daily dessert social ads via AI image generation",
+  "main": "dist/index.js",
+  "commands": [
+    {
+      "name": "run",
+      "description": "Create dessert promotion graphic",
+      "args": [
+        {"name": "--description", "type": "string", "required": true, "help": "Dessert description (e.g. 'jahodový koláček')"},
+        {"name": "--price", "type": "number", "required": true, "help": "Price in Kč"},
+        {"name": "--output", "type": "string", "default": "./dessert-promo.png", "help": "Output file path"}
+      ]
+    }
+  ],
+  "dependencies": {
+    "openclaw/plugin-sdk": "*"
+  }
+}

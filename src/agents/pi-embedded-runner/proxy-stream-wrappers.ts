@@ -45,8 +45,7 @@ export function normalizeProxyReasoningPayload(payload: unknown, thinkingLevel?:
 
   // Best-effort: only apply reasoning payload when the target model actually
   // supports reasoning on the OpenRouter backend. This prevents sending
-  // unsupported parameters to the API, which can lead to failures (see
-  // nemotron/3-nano...:free scenario).
+  // unsupported parameters to the API. See gating tests in pure helper.
   // We try to infer the modelId from the payload if possible and query the
   // OpenRouter capability cache synchronously. If capabilities are unavailable
   // or signaling that reasoning is not supported, skip patching.
@@ -91,6 +90,40 @@ export function normalizeProxyReasoningPayload(payload: unknown, thinkingLevel?:
     payloadObj.reasoning = {
       effort: mapThinkingLevelToOpenRouterReasoningEffort(thinkingLevel),
     };
+  }
+}
+
+// Pure helper that applies the reasoning patch if the provided capabilities allow it.
+export function applyReasoningPatchIfSupported(
+  payload: unknown,
+  thinkingLevel?: ThinkLevel,
+  capabilities?: { reasoning: boolean },
+): void {
+  if (!payload || typeof payload !== "object") return;
+  if (!thinkingLevel || thinkingLevel === "off") return;
+  // If capabilities are provided, respect them; otherwise skip (to keep behavior safe)
+  if (capabilities?.reasoning !== true) return;
+
+  const payloadObj = payload as Record<string, unknown>;
+  const existingReasoning = payloadObj.reasoning;
+  const mapThinkingLevel = (tl: ThinkLevel): string => {
+    if (tl === "off") return "none";
+    if (tl === "adaptive") return "medium";
+    return tl;
+  };
+  const reasoningValue = mapThinkingLevel(thinkingLevel);
+
+  if (
+    existingReasoning &&
+    typeof existingReasoning === "object" &&
+    !Array.isArray(existingReasoning)
+  ) {
+    const reasoningObj = existingReasoning as Record<string, unknown>;
+    if (!("max_tokens" in reasoningObj) && !("effort" in reasoningObj)) {
+      reasoningObj.effort = reasoningValue;
+    }
+  } else if (!existingReasoning) {
+    payloadObj.reasoning = { effort: reasoningValue };
   }
 }
 
