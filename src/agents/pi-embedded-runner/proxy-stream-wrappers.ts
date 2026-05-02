@@ -2,6 +2,7 @@ import type { StreamFn } from "@mariozechner/pi-agent-core";
 import { streamSimple } from "@mariozechner/pi-ai";
 import type { ThinkLevel } from "../../auto-reply/thinking.js";
 import { isProxyReasoningUnsupportedModelHint } from "../../plugin-sdk/provider-model-shared.js";
+import { getOpenRouterModelCapabilities } from "./openrouter-model-capabilities.js";
 import { normalizeOptionalLowercaseString, readStringValue } from "../../shared/string-coerce.js";
 import { resolveProviderRequestPolicy } from "../provider-attribution.js";
 import { resolveProviderRequestPolicyConfig } from "../provider-request-config.js";
@@ -29,14 +30,50 @@ function mapThinkingLevelToOpenRouterReasoningEffort(
   return thinkingLevel;
 }
 
-function normalizeProxyReasoningPayload(payload: unknown, thinkingLevel?: ThinkLevel): void {
+export function normalizeProxyReasoningPayload(payload: unknown, thinkingLevel?: ThinkLevel): void {
   if (!payload || typeof payload !== "object") {
     return;
   }
 
   const payloadObj = payload as Record<string, unknown>;
   delete payloadObj.reasoning_effort;
+  // Do not attempt to patch reasoning if there is no desired thinking level
+  // or thinking is explicitly turned off.
   if (!thinkingLevel || thinkingLevel === "off") {
+    return;
+  }
+
+  // Best-effort: only apply reasoning payload when the target model actually
+  // supports reasoning on the OpenRouter backend. This prevents sending
+  // unsupported parameters to the API, which can lead to failures (see
+  // nemotron/3-nano...:free scenario).
+  // We try to infer the modelId from the payload if possible and query the
+  // OpenRouter capability cache synchronously. If capabilities are unavailable
+  // or signaling that reasoning is not supported, skip patching.
+  let canPatchReasoning = false;
+  try {
+    const modelIdFromPayload = ((): string | undefined => {
+      const m = (payloadObj as any).model;
+      if (typeof m === "string") return m;
+      if (m && typeof m === "object") {
+        if (typeof (m as any).id === "string") return (m as any).id;
+        if (typeof (m as any).name === "string") return (m as any).name;
+      }
+      // fallback aliases
+      const alt = ((payloadObj as any).modelIdentifier) ?? ((payloadObj as any).modelId);
+      if (typeof alt === "string") return alt;
+      return undefined;
+    })();
+    if (modelIdFromPayload) {
+      const caps = getOpenRouterModelCapabilities(modelIdFromPayload);
+      canPatchReasoning = !!caps?.reasoning;
+    }
+  } catch {
+    // If anything goes wrong while probing capabilities, fall back to not patching
+    canPatchReasoning = false;
+  }
+
+  if (!canPatchReasoning) {
     return;
   }
 

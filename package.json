@@ -1204,6 +1204,7 @@
     "./cli-entry": "./openclaw.mjs"
   },
   "scripts": {
+    "workspace:fill-templates": "node scripts/fill-workspace-templates.js",
     "android:assemble": "cd apps/android && ./gradlew :app:assemblePlayDebug",
     "android:assemble:third-party": "cd apps/android && ./gradlew :app:assembleThirdPartyDebug",
     "android:bundle:release": "bun apps/android/scripts/build-release-aab.ts",
