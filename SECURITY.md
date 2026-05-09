@@ -281,6 +281,17 @@ OpenClaw's web interface (Gateway Control UI + HTTP endpoints) is intended for *
 - If you need remote access, prefer an SSH tunnel or Tailscale serve/funnel (so the Gateway still binds to loopback), plus strong Gateway auth.
 - The Gateway HTTP surface includes the canvas host (`/__openclaw__/canvas/`, `/__openclaw__/a2ui/`). Treat canvas content as sensitive/untrusted and avoid exposing it beyond loopback unless you understand the risk.
 
+### Break-glass: Insecure Private WebSocket
+
+`OPENCLAW_ALLOW_INSECURE_PRIVATE_WS=1` bypasses the plaintext ws:// 
+block for non-loopback addresses. This is CWE-319 (CVSS 9.8) when 
+used on untrusted networks.
+
+**When to use:** Only on trusted private networks (e.g., home LAN) 
+where TLS is not available and SSH tunnel is impractical.
+
+**Default:** Disabled (false). Must be explicitly set to "1".
+
 ## Runtime Requirements
 
 ### Node.js Version
