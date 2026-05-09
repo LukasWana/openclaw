@@ -19,6 +19,7 @@ jobs:
   live_and_openwebui_checks:
     permissions:
       contents: read
+    timeout-minutes: 60
     uses: ./.github/workflows/openclaw-live-and-e2e-checks-reusable.yml
     with:
       ref: ${{ github.sha }}
